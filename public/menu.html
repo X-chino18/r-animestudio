@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Catálogo de camisetas y zapatillas personalizadas de R.AnimeStudio.">
+    <title>Productos | R.AnimeStudio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Evita que se muestren llaves {{ ... }} antes de que Vue monte */
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><span>R.</span>AnimeStudio
+            <small>ANIME • STREETWEAR • CUSTOM</small>
+        </div>
+        <div class="slogan">✦ TU ESTILO, TU ANIME ✦</div>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="menu.html" aria-current="page">Productos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contáctanos</a>
+        <button id="boton-nav-carrito" type="button">🛒 Carrito <span id="cantidad">0</span></button>
+    </nav>
+
+    <main>
+        <section id="informacion" class="container">
+            <div class="titulo">
+                <h2>Nuestra <span>colección</span></h2>
+                <p>Diseños personalizados para amantes del anime.</p>
+            </div>
+
+            <!-- Componente interactivo con Vue 3 (Proyecto Final): consulta y filtro rápido desde /api/menu -->
+            <div id="resumen-catalogo-vue" class="mb-4 p-3 border rounded" aria-label="Explorador de catálogo con Vue 3" v-cloak>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h3 class="h6 mb-0"><i class="bi bi-funnel me-2"></i>Explorador de colección (Vue 3 + API)</h3>
+                    <span class="badge bg-secondary">Productos cargados: {{ items.length }}</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <button type="button" class="btn btn-sm btn-outline-light" @click="filtroCategoria = 'todos'">
+                        Todos
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light" @click="filtroCategoria = 'camisetas'">
+                        Camisetas
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light" @click="filtroCategoria = 'zapatillas'">
+                        Zapatillas
+                    </button>
+                </div>
+                <p class="small mb-0">
+                    <strong>Filtro activo ({{ filtroCategoria }}):</strong>
+                    <span v-if="itemsFiltrados.length">
+                        {{ itemsFiltrados.map(p => `${p.nombre} ($${Number(p.precio).toFixed(2)})`).join(' • ') }}
+                    </span>
+                    <span v-else>No hay productos en esta categoría.</span>
+                </p>
+            </div>
+
+            <!-- Rejilla de productos poblada con fetch / js/app.js (Labs 5, 7 y 8) -->
+            <div id="productos" class="row g-4" aria-live="polite">
+                <p class="text-center">Cargando productos...</p>
+            </div>
+
+            <p id="mensaje-carrito" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Gráfico de precios con Chart.js (Lab 8) -->
+        <section class="container my-5">
+            <div class="titulo">
+                <h2>Precios de la <span>colección</span></h2>
+                <p>Comparativa de precios de nuestros diseños personalizados.</p>
+            </div>
+            <div class="grafico-contenedor">
+                <canvas id="grafico-precios" height="120"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <button id="carrito" type="button" aria-label="Ver carrito">
+        🛒 <span id="cantidad-flotante">0</span>
+    </button>
+
+    <footer>
+        <h3><span>R.</span>AnimeStudio</h3>
+        <p>Anime • Streetwear • Personalización</p>
+        <p>📷 Instagram   |   🎵 TikTok   |   📘 Facebook</p>
+        <p>© 2026 R.AnimeStudio</p>
+    </footer>
+
+    <!-- Ventana modal con el detalle del producto (Lab 8) -->
+    <div class="modal fade" id="modalProducto" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-anime">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-titulo">Producto</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="modal-texto">Detalle del producto</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Framework moderno (Vue 3 - Proyecto Final) + respaldo automático -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script>
+        (() => {
+            const contenedorResumenVue = document.querySelector('#resumen-catalogo-vue');
+            if (!contenedorResumenVue) return;
+
+            const catalogoRespaldo = [
+                { nombre: 'Camiseta Goku', categoria: 'camisetas', precio: 40 },
+                { nombre: 'Camiseta Naruto', categoria: 'camisetas', precio: 40 },
+                { nombre: 'Zapatillas Goku y Vegeta', categoria: 'zapatillas', precio: 60 },
+                { nombre: 'Zapatillas Luffy', categoria: 'zapatillas', precio: 60 }
+            ];
+
+            const filtrarItems = (lista, categoria) => {
+                if (categoria === 'todos') return lista;
+                const base = categoria.toLowerCase().replace(/s$/, '');
+                return lista.filter((prod) => {
+                    const cat = String(prod.categoria || '').toLowerCase();
+                    const nom = String(prod.nombre || '').toLowerCase();
+                    return cat.includes(base) || nom.includes(base);
+                });
+            };
+
+            if (window.Vue && typeof window.Vue.createApp === 'function') {
+                window.Vue.createApp({
+                    data() {
+                        return {
+                            filtroCategoria: 'todos',
+                            items: catalogoRespaldo
+                        };
+                    },
+                    computed: {
+                        itemsFiltrados() {
+                            return filtrarItems(this.items, this.filtroCategoria);
+                        }
+                    },
+                    async mounted() {
+                        try {
+                            const resp = await fetch('/api/menu');
+                            if (resp.ok) {
+                                const data = await resp.json();
+                                if (Array.isArray(data) && data.length > 0) {
+                                    this.items = data;
+                                }
+                            }
+                        } catch (err) {
+                            // Mantiene el catálogo de respaldo sin errores en consola
+                        }
+                    }
+                }).mount('#resumen-catalogo-vue');
+                return;
+            }
+
+            // Respaldo automático si el CDN de Vue no carga
+            contenedorResumenVue.removeAttribute('v-cloak');
+            const badge = contenedorResumenVue.querySelector('.badge');
+            const botones = contenedorResumenVue.querySelectorAll('button[type="button"]');
+            const parrafo = contenedorResumenVue.querySelector('p.small');
+            let itemsActuales = catalogoRespaldo;
+            let catActual = 'todos';
+
+            const renderFallback = () => {
+                if (badge) badge.textContent = `Productos cargados: ${itemsActuales.length}`;
+                const filtrados = filtrarItems(itemsActuales, catActual);
+                if (parrafo) {
+                    const detalle = filtrados.length
+                        ? `<span>${filtrados
+                              .map((p) => `${p.nombre} ($${Number(p.precio).toFixed(2)})`)
+                              .join(' • ')}</span>`
+                        : '<span>No hay productos en esta categoría.</span>';
+                    parrafo.innerHTML = `<strong>Filtro activo (${catActual}):</strong> ${detalle}`;
+                }
+            };
+
+            if (botones[0]) botones[0].addEventListener('click', () => { catActual = 'todos'; renderFallback(); });
+            if (botones[1]) botones[1].addEventListener('click', () => { catActual = 'camisetas'; renderFallback(); });
+            if (botones[2]) botones[2].addEventListener('click', () => { catActual = 'zapatillas'; renderFallback(); });
+            renderFallback();
+
+            fetch('/api/menu')
+                .then((r) => (r.ok ? r.json() : null))
+                .then((data) => {
+                    if (Array.isArray(data) && data.length > 0) {
+                        itemsActuales = data;
+                        renderFallback();
+                    }
+                })
+                .catch(() => {});
+        })();
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1"></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

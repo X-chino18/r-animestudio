@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce R.AnimeStudio, anime, streetwear y personalización.">
+    <title>Nosotros | R.AnimeStudio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Evita que se muestren llaves {{ ... }} antes de que Vue monte */
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><span>R.</span>AnimeStudio
+            <small>ANIME • STREETWEAR • CUSTOM</small>
+        </div>
+        <div class="slogan">✦ TU ESTILO, TU ANIME ✦</div>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="menu.html">Productos</a>
+        <a href="nosotros.html" aria-current="page">Nosotros</a>
+        <a href="contacto.html">Contáctanos</a>
+    </nav>
+
+    <main>
+        <section id="nosotros">
+            <div class="nosotros">
+                <h2>Sobre <span>R.AnimeStudio</span></h2>
+                <p>R.AnimeStudio es una tienda virtual dedicada a la creación de camisetas y zapatillas personalizadas.</p>
+                <p>Nuestra propuesta combina la moda urbana con la cultura del anime.</p>
+                <p>Queremos que cada cliente pueda expresar sus gustos y personalidad mediante productos únicos.</p>
+
+                <div class="tarjetas-info">
+                    <article class="tarjeta">
+                        <div class="icono">🎨</div>
+                        <h3>Personalización</h3>
+                        <p>Elige personajes, colores, nombres y diferentes diseños.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="icono">⭐</div>
+                        <h3>Calidad</h3>
+                        <p>Combinamos creatividad, estilo y personalización.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="icono">🔥</div>
+                        <h3>Estilo Anime</h3>
+                        <p>Diseños inspirados en tus personajes favoritos.</p>
+                    </article>
+                </div>
+
+                <!-- Componente interactivo con Vue 3 (Proyecto Final): selector de pilares del estudio -->
+                <div id="pilares-estudio-vue" class="pilares-vue" aria-label="Explorar valores de R.AnimeStudio" v-cloak>
+                    <h3>Explora nuestros pilares (Vue 3)</h3>
+                    <div class="botones-pilares">
+                        <button
+                            v-for="pilar in pilares"
+                            :key="pilar.id"
+                            type="button"
+                            class="boton"
+                            @click="pilarActivoId = pilar.id"
+                        >
+                            {{ pilar.icono }} {{ pilar.titulo }}
+                        </button>
+                    </div>
+                    <p>
+                        <strong>{{ pilarSeleccionado.titulo }}:</strong>
+                        {{ pilarSeleccionado.detalle }}
+                        <em>({{ pilarSeleccionado.enfoque }})</em>
+                    </p>
+                </div>
+
+                <div class="lista">
+                    <ul>
+                        <li>Camisetas personalizadas</li>
+                        <li>Zapatillas personalizadas</li>
+                        <li>Diseños inspirados en anime</li>
+                        <li>Diseños con nombres e iniciales</li>
+                    </ul>
+                </div>
+
+                <a href="menu.html" class="boton">VER COLECCIÓN</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h3><span>R.</span>AnimeStudio</h3>
+        <p>Anime • Streetwear • Personalización</p>
+        <p>📷 Instagram   |   🎵 TikTok   |   📘 Facebook</p>
+        <p>© 2026 R.AnimeStudio</p>
+    </footer>
+
+    <!-- Framework moderno (Vue 3 - Proyecto Final) + respaldo automático -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script>
+        (() => {
+            const contenedorPilares = document.querySelector('#pilares-estudio-vue');
+            if (!contenedorPilares) return;
+
+            const pilares = [
+                {
+                    id: 'personalizacion',
+                    icono: '🎨',
+                    titulo: 'Personalización',
+                    enfoque: 'A tu medida',
+                    detalle: 'Adaptamos ilustraciones, nombres o detalles especiales para que cada prenda o zapatilla refleje tu estilo.'
+                },
+                {
+                    id: 'calidad',
+                    icono: '⭐',
+                    titulo: 'Calidad',
+                    enfoque: 'Acabados duraderos',
+                    detalle: 'Cuidamos los detalles de impresión y acabado para que tus piezas acompañen tu día a día.'
+                },
+                {
+                    id: 'estilo-anime',
+                    icono: '🔥',
+                    titulo: 'Estilo Anime',
+                    enfoque: 'Cultura urbana y otaku',
+                    detalle: 'Inspiración directa en series y personajes icónicos llevados al streetwear.'
+                }
+            ];
+
+            if (window.Vue && typeof window.Vue.createApp === 'function') {
+                window.Vue.createApp({
+                    data() {
+                        return {
+                            pilarActivoId: 'personalizacion',
+                            pilares
+                        };
+                    },
+                    computed: {
+                        pilarSeleccionado() {
+                            return (
+                                this.pilares.find((item) => item.id === this.pilarActivoId) ||
+                                this.pilares[0]
+                            );
+                        }
+                    }
+                }).mount('#pilares-estudio-vue');
+                return;
+            }
+
+            // Respaldo automático si el CDN de Vue no carga
+            contenedorPilares.removeAttribute('v-cloak');
+            const contBotones = contenedorPilares.querySelector('.botones-pilares');
+            const parrafoDetalle = contenedorPilares.querySelector('p');
+            let activoId = pilares[0].id;
+
+            const renderFallback = () => {
+                const actual = pilares.find((p) => p.id === activoId) || pilares[0];
+                if (parrafoDetalle) {
+                    parrafoDetalle.innerHTML = `<strong>${actual.titulo}:</strong> ${actual.detalle} <em>(${actual.enfoque})</em>`;
+                }
+            };
+
+            if (contBotones) {
+                contBotones.innerHTML = '';
+                pilares.forEach((pilar) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'boton';
+                    btn.textContent = `${pilar.icono} ${pilar.titulo}`;
+                    btn.addEventListener('click', () => {
+                        activoId = pilar.id;
+                        renderFallback();
+                    });
+                    contBotones.appendChild(btn);
+                });
+            }
+            renderFallback();
+        })();
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

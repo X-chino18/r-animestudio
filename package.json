@@ -1,0 +1,12 @@
+{
+  "name": "ranimestudio-laboratorio-8",
+  "version": "1.0.0",
+  "description": "R.AnimeStudio - Laboratorio 8: Bootstrap 5, Modal, Validación Visual, Bootstrap Icons y Chart.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

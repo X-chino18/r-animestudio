@@ -1,0 +1,1271 @@
+/* =========================================================
+   R.ANIMESTUDIO
+   ESTILOS PRINCIPALES
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #0d0d0d;
+
+    color: #ffffff;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header {
+    min-height: 180px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #090909,
+            #1a1a1a
+        );
+
+    border-bottom: 1px solid #292929;
+}
+
+
+.logo {
+    font-size: 48px;
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+}
+
+
+.logo span,
+footer span {
+    color: #ff6500;
+}
+
+
+.logo small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: #aaaaaa;
+}
+
+
+.slogan {
+    margin-top: 15px;
+
+    color: #ff6500;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+
+nav {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 15px 20px;
+
+    background: rgba(10, 10, 10, 0.97);
+
+    border-bottom: 1px solid #292929;
+}
+
+
+nav a,
+#boton-nav-carrito {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+nav a:hover,
+#boton-nav-carrito:hover {
+    color: #ff6500;
+}
+
+
+#boton-nav-carrito {
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-family: inherit;
+}
+
+
+#cantidad {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 22px;
+
+    height: 22px;
+
+    margin-left: 5px;
+
+    padding: 0 5px;
+
+    border-radius: 50%;
+
+    background: #ff6500;
+
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   BANNER
+   ========================================================= */
+
+.banner {
+    min-height: 550px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.68),
+            rgba(0, 0, 0, 0.68)
+        ),
+        url("../imagenes/Baneer oficial.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+
+.banner-contenido {
+    max-width: 800px;
+}
+
+
+.mini-titulo {
+    color: #ff6500;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+
+.banner h1 {
+    font-size: clamp(50px, 8vw, 90px);
+
+    line-height: 0.95;
+
+    margin-bottom: 25px;
+}
+
+
+.banner h1 span {
+    color: #ff6500;
+}
+
+
+.banner p:not(.mini-titulo) {
+    max-width: 600px;
+
+    margin: 0 auto 30px;
+
+    color: #dddddd;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.boton {
+    display: inline-block;
+
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 7px;
+
+    background: #ff6500;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        background 0.2s;
+}
+
+
+.boton:hover {
+    background: #ff7d26;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SECCIONES
+   ========================================================= */
+
+section {
+    padding: 80px 7%;
+}
+
+
+.titulo {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+
+.titulo h2,
+.nosotros h2,
+.contacto h2 {
+    font-size: 38px;
+
+    margin-bottom: 12px;
+}
+
+
+.titulo h2 span,
+.nosotros h2 span {
+    color: #ff6500;
+}
+
+
+.titulo p {
+    color: #999999;
+}
+
+
+/* =========================================================
+   PRODUCTOS
+   ========================================================= */
+
+.productos {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+
+.producto {
+    overflow: hidden;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    border-radius: 12px;
+
+    transition:
+        transform 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+
+.producto:hover,
+.producto.resaltado {
+    transform: translateY(-7px);
+
+    border-color: #ff6500;
+
+    box-shadow:
+        0 15px 40px
+        rgba(255, 101, 0, 0.15);
+}
+
+
+.producto img {
+    width: 100%;
+
+    height: 320px;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+.producto-info {
+    padding: 25px;
+}
+
+
+.producto-info h3 {
+    font-size: 21px;
+
+    margin-bottom: 10px;
+}
+
+
+.producto-info p {
+    color: #999999;
+
+    min-height: 50px;
+
+    margin-bottom: 15px;
+}
+
+
+.precio {
+    color: #ff6500;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   NOSOTROS
+   ========================================================= */
+
+#nosotros {
+    background: #111111;
+}
+
+
+.nosotros {
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+.nosotros > p {
+    max-width: 800px;
+
+    margin: 0 auto 15px;
+
+    color: #bbbbbb;
+}
+
+
+.tarjetas-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+    margin-top: 45px;
+}
+
+
+.tarjeta {
+    padding: 30px 20px;
+
+    background: #181818;
+
+    border: 1px solid #292929;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+
+.tarjeta:hover {
+    border-color: #ff6500;
+
+    transform: translateY(-5px);
+}
+
+
+.icono {
+    font-size: 35px;
+
+    margin-bottom: 10px;
+}
+
+
+.tarjeta h3 {
+    margin-bottom: 10px;
+}
+
+
+.tarjeta p {
+    color: #999999;
+}
+
+
+.lista {
+    max-width: 600px;
+
+    margin: 40px auto 0;
+
+    text-align: left;
+}
+
+
+.lista li {
+    margin-bottom: 10px;
+
+    color: #cccccc;
+}
+
+
+.lista li::marker {
+    color: #ff6500;
+}
+
+
+/* =========================================================
+   CONTACTO
+   ========================================================= */
+
+#contactanos {
+    background: #0d0d0d;
+}
+
+
+.contacto {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+.contacto > p {
+    color: #999999;
+
+    margin-bottom: 30px;
+}
+
+
+#form-contacto {
+    text-align: left;
+
+    padding: 30px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    border-radius: 12px;
+}
+
+
+.campo {
+    margin-bottom: 20px;
+}
+
+
+.campo label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+
+.campo input,
+.campo textarea {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #333333;
+
+    border-radius: 7px;
+
+    background: #0d0d0d;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+
+.campo input:focus,
+.campo textarea:focus {
+    border-color: #ff6500;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(255, 101, 0, 0.15);
+}
+
+
+.campo textarea {
+    resize: vertical;
+
+    min-height: 120px;
+}
+
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #666666;
+}
+
+
+#form-mensaje {
+    min-height: 25px;
+
+    margin-top: 15px;
+
+    font-weight: bold;
+}
+
+
+.exito {
+    color: #35d07f;
+}
+
+
+.error {
+    color: #ff4d4d;
+}
+
+
+/* =========================================================
+   CARRITO FLOTANTE
+   ========================================================= */
+
+#carrito {
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    z-index: 2000;
+
+    width: 58px;
+
+    height: 58px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #ff6500;
+
+    color: #ffffff;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.4);
+
+    transition: 0.3s;
+}
+
+
+#carrito:hover {
+    transform: scale(1.08);
+}
+
+
+#cantidad-flotante {
+    position: absolute;
+
+    top: -6px;
+
+    right: -5px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 23px;
+
+    height: 23px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: #ff6500;
+
+    border: 2px solid #ff6500;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   VENTANA DEL CARRITO
+   ========================================================= */
+
+#ventana-carrito {
+    position: fixed;
+
+    top: 0;
+
+    right: 0;
+
+    z-index: 5000;
+
+    width: 430px;
+
+    max-width: 95vw;
+
+    height: 100vh;
+
+    padding: 30px;
+
+    overflow-y: auto;
+
+    background: #111111;
+
+    color: #ffffff;
+
+    box-shadow:
+        -10px 0 35px
+        rgba(0, 0, 0, 0.5);
+}
+
+
+.contenido-carrito h2 {
+    color: #ff6500;
+
+    margin-bottom: 25px;
+}
+
+
+.producto-carrito {
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    gap: 12px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid #333333;
+}
+
+
+.producto-carrito h3 {
+    font-size: 16px;
+
+    margin-bottom: 5px;
+}
+
+
+.producto-carrito p {
+    color: #999999;
+
+    margin-bottom: 10px;
+}
+
+
+.producto-carrito strong {
+    align-self: center;
+
+    color: #ff6500;
+}
+
+
+.controles-cantidad {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.controles-cantidad button {
+    width: 30px;
+
+    height: 30px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: #ff6500;
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.controles-cantidad span {
+    min-width: 25px;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+
+.boton-vaciar,
+.boton-cerrar {
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 15px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.boton-vaciar {
+    background: #ff6500;
+
+    color: #ffffff;
+}
+
+
+.boton-cerrar {
+    background: #333333;
+
+    color: #ffffff;
+}
+
+
+.carrito-vacio {
+    padding: 30px 0;
+
+    color: #999999;
+
+    text-align: center;
+}
+
+
+#mensaje-carrito {
+    min-height: 25px;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    background: #080808;
+
+    border-top: 1px solid #292929;
+}
+
+
+footer h3 {
+    font-size: 25px;
+
+    margin-bottom: 10px;
+}
+
+
+footer p {
+    margin-top: 8px;
+
+    color: #888888;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    nav {
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+
+    .productos {
+        grid-template-columns: 1fr;
+    }
+
+
+    .tarjetas-info {
+        grid-template-columns: 1fr;
+    }
+
+
+    .banner {
+        min-height: 500px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    header {
+        min-height: 150px;
+    }
+
+
+    .logo {
+        font-size: 35px;
+    }
+
+
+    .slogan {
+        font-size: 12px;
+    }
+
+
+    nav a,
+    #boton-nav-carrito {
+        font-size: 12px;
+    }
+
+
+    section {
+        padding: 60px 20px;
+    }
+
+
+    .titulo h2,
+    .nosotros h2,
+    .contacto h2 {
+        font-size: 30px;
+    }
+
+
+    .producto img {
+        height: 250px;
+    }
+
+
+    #form-contacto {
+        padding: 20px;
+    }
+
+
+    #ventana-carrito {
+        width: 100%;
+
+        max-width: 100%;
+
+        padding: 25px 20px;
+    }
+
+/* Reproductor de música R.AnimeStudio */
+.music-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 12px 16px;
+    margin: 15px auto;
+    background: linear-gradient(135deg, #1b1b1b, #303030);
+    border: 1px solid #e50914;
+    border-radius: 14px;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.2);
+}
+
+.music-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #e50914;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.music-info strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.music-info span {
+    color: #bdbdbd;
+    font-size: 12px;
+}
+
+#audioToggle {
+    padding: 10px 14px;
+    color: #ffffff;
+    background: #e50914;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.25s, transform 0.25s;
+}
+
+#audioToggle:hover {
+    background: #b20710;
+    transform: scale(1.04);
+}
+
+#audioToggle:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+    .music-player {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .music-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .music-info strong {
+        font-size: 12px;
+    }
+
+    #audioToggle {
+        padding: 9px;
+        font-size: 12px;
+    }
+}
+
+}
+#audioToggle {
+    background: linear-gradient(135deg, #e50914, #99000a);
+    color: white;
+    border: 1px solid #ff4545;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#audioToggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(229, 9, 20, 0.4);
+}
+
+/* Multimedia de R.AnimeStudio */
+.multimedia {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.multimedia h2 {
+    margin-bottom: 10px;
+    color: #e63946;
+}
+
+.multimedia p {
+    margin-bottom: 20px;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #000;
+}
+
+
+/* =========================================================
+   LABORATORIO 8: AJUSTES BOOTSTRAP, MODAL, FORMULARIO Y GRÁFICO
+   ========================================================= */
+
+:root {
+    --color-acento: #ff6500;
+}
+
+/* Mantener estética oscura y tipografía original con Bootstrap */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0d0d0d;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Ajustes para la rejilla de Bootstrap en el menú */
+#informacion .row .card.producto {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    color: #ffffff;
+}
+
+#informacion .row .card.producto:hover,
+#informacion .row .card.producto.resaltado {
+    transform: translateY(-7px);
+    border-color: #ff6500;
+    box-shadow: 0 15px 40px rgba(255, 101, 0, 0.15);
+}
+
+#informacion .card-img-top {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+#informacion .card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+#informacion .card-title {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#informacion .card-text {
+    color: #bbbbbb;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.acciones-tarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.boton-detalle {
+    border-color: #ff6500;
+    color: #ff6500;
+    font-weight: bold;
+    border-radius: 7px;
+    padding: 10px 16px;
+}
+
+.boton-detalle:hover,
+.boton-detalle:focus {
+    background-color: #ff6500;
+    border-color: #ff6500;
+    color: #ffffff;
+}
+
+/* Modal personalizado al estilo R.AnimeStudio */
+.modal-anime {
+    background: #151515;
+    color: #ffffff;
+    border: 1px solid #ff6500;
+    border-radius: 12px;
+}
+
+.modal-anime .modal-header {
+    border-bottom: 1px solid #292929;
+}
+
+.modal-anime .modal-title {
+    color: #ff6500;
+    font-weight: bold;
+}
+
+.modal-anime .modal-body {
+    color: #dddddd;
+    font-size: 16px;
+}
+
+/* Formulario con Bootstrap y color de foco de la marca */
+.campo .form-label {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.campo .form-control,
+.campo .form-select {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 7px;
+    padding: 13px;
+}
+
+.campo .form-control::placeholder {
+    color: #666666;
+}
+
+.campo .form-select option {
+    background-color: #151515;
+    color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 0.25rem rgba(255, 101, 0, 0.25);
+}
+
+.campo .form-control.is-invalid,
+.campo .form-select.is-invalid {
+    border-color: #dc3545;
+}
+
+.campo .form-control.is-valid,
+.campo .form-select.is-valid {
+    border-color: #198754;
+}
+
+/* Contenedor del gráfico Chart.js */
+.grafico-contenedor {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 25px;
+}

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="R.AnimeStudio - Anime, Streetwear y Personalización">
+    <title>R.AnimeStudio | Anime Streetwear</title>
+    <link rel="stylesheet"
+          href="css/styles.css">
+</head>
+<!-- Música de fondo de Dragon Ball Z -->
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="audio/Dragon Ball Z prologue music 1 (Vegeta,Frieza,Cell Saga).mp3" type="audio/mpeg">
+</audio>
+<button id="audioToggle" type="button" aria-pressed="false">
+    🎵 Activar música
+</button>
+<body>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+    <header>
+        <div class="logo">
+            <span>R.</span>AnimeStudio
+            <small>
+                ANIME • STREETWEAR • CUSTOM
+            </small>
+        </div>
+        <div class="slogan">
+            ✦ TU ESTILO, TU ANIME ✦
+        </div>
+    </header>
+    <!-- =====================================================
+         NAVEGACIÓN
+    ====================================================== -->
+    <nav>
+        <a href="index.html#inicio">
+            Inicio
+        </a>
+        <a href="menu.html">
+            Información
+        </a>
+        <a href="nosotros.html">
+            Nosotros
+        </a>
+        <a href="contacto.html">
+            Contáctanos
+        </a>
+        <button
+            id="boton-nav-carrito"
+            type="button">
+            🛒 Carrito
+            <span id="cantidad">
+                0
+            </span>
+        </button>
+    </nav>
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+    ====================================================== -->
+    <main>
+        <!-- =================================================
+             BANNER
+        ================================================== -->
+        <section id="inicio"
+                 class="banner">
+            <div class="banner-contenido">
+                <p class="mini-titulo">
+                    R.ANIMESTUDIO
+                </p>
+                <h1>
+                    TU ESTILO.
+                    <br>
+                    <span>TU ANIME.</span>
+                </h1>
+                <p>
+                    Camisetas y zapatillas personalizadas
+                    inspiradas en tus personajes favoritos.
+                </p>
+                <a href="#productos"
+                   class="boton">
+                    VER COLECCIÓN
+                </a>
+            </div>
+        </section>
+        <!-- Multimedia: video de anime -->
+        <section id="multimedia" class="multimedia">
+            <h2>Multimedia Anime</h2>
+            <p>¡Vive la emoción del anime con R.AnimeStudio!</p>
+            <div class="video-container">
+                <video id="videoAnime" controls preload="metadata">
+                    <source src="video/anime.mp4" type="video/mp4">
+                    Tu navegador no puede reproducir este video.
+                </video>
+            </div>
+        </section>
+        <!-- =================================================
+             PRODUCTOS
+        ================================================== -->
+        <section id="informacion">
+            <div class="titulo">
+                <h2>
+                    Nuestra
+                    <span>colección</span>
+                </h2>
+                <p>
+                    Diseños personalizados para amantes del anime.
+                </p>
+            </div>
+
+            <!-- Componente interactivo de colección (Proyecto Final): filtro y cálculo estimado -->
+            <div id="explorador-coleccion-vue" class="filtro-vue" aria-label="Filtro rápido de colección">
+                <p><strong>Filtrar colección (Componente interactivo):</strong></p>
+                <div class="botones-filtro">
+                    <button type="button" class="boton" data-filtro="todos">
+                        Todos (4)
+                    </button>
+                    <button type="button" class="boton" data-filtro="camiseta">
+                        Camisetas
+                    </button>
+                    <button type="button" class="boton" data-filtro="zapatilla">
+                        Zapatillas
+                    </button>
+                </div>
+                <p id="texto-filtro-coleccion">
+                    Mostrando <strong>todos</strong>: Camiseta Goku, Camiseta Naruto, Zapatillas Goku y Vegeta, Zapatillas Luffy.
+                </p>
+                <label for="vue-unidades-inicio">Unidades de referencia para estimado:</label>
+                <input
+                    id="vue-unidades-inicio"
+                    type="number"
+                    min="1"
+                    max="20"
+                    value="1"
+                >
+                <span id="subtotal-filtro-coleccion">
+                    Subtotal estimado de selección (1 u.): <strong>$50.00</strong>
+                </span>
+            </div>
+
+            <div id="productos"
+                 class="productos">
+                <!-- PRODUCTO 1 -->
+                <article class="producto">
+                    <img
+                        src="imagenes/Camiseta de Goku.jpg"
+                        alt="Camiseta de Goku">
+                    <div class="producto-info">
+                        <h3>
+                            Camiseta Goku
+                        </h3>
+                        <p>
+                            Diseño inspirado en Dragon Ball.
+                        </p>
+                        <div class="precio">
+                            $40.00
+                        </div>
+                        <button
+                            class="boton agregar-producto"
+                            type="button"
+                            data-nombre="Camiseta Goku"
+                            data-precio="40">
+                            🛒 Agregar
+                        </button>
+                    </div>
+                </article>
+                <!-- PRODUCTO 2 -->
+                <article class="producto">
+                    <img
+                        src="imagenes/camiseta de naruto.jpg"
+                        alt="Camiseta de Naruto">
+                    <div class="producto-info">
+                        <h3>
+                            Camiseta Naruto
+                        </h3>
+                        <p>
+                            Diseño inspirado en Naruto.
+                        </p>
+                        <div class="precio">
+                            $40.00
+                        </div>
+                        <button
+                            class="boton agregar-producto"
+                            type="button"
+                            data-nombre="Camiseta Naruto"
+                            data-precio="40">
+                            🛒 Agregar
+                        </button>
+                    </div>
+                </article>
+                <!-- PRODUCTO 3 -->
+                <article class="producto">
+                    <img
+                        src="imagenes/Zapatillas personalizadas de goku y vegeta.jpg"
+                        alt="Zapatillas personalizadas de Goku y Vegeta">
+                    <div class="producto-info">
+                        <h3>
+                            Zapatillas personalizadas
+                            de Goku y Vegeta
+                        </h3>
+                        <p>
+                            Diseño personalizado de Goku y Vegeta.
+                        </p>
+                        <div class="precio">
+                            $60.00
+                        </div>
+                        <button
+                            class="boton agregar-producto"
+                            type="button"
+                            data-nombre="Zapatillas personalizadas de Goku y Vegeta"
+                            data-precio="60">
+                            🛒 Agregar
+                        </button>
+                    </div>
+                </article>
+                <!-- PRODUCTO 4 -->
+                <article class="producto">
+                    <img
+                        src="imagenes/Zapatillas personalizadas luffy.jpg"
+                        alt="Zapatillas personalizadas de Luffy">
+                    <div class="producto-info">
+                        <h3>
+                            Zapatillas Luffy
+                        </h3>
+                        <p>
+                            Diseño personalizado inspirado en One Piece.
+                        </p>
+                        <div class="precio">
+                            $60.00
+                        </div>
+                        <button
+                            class="boton agregar-producto"
+                            type="button"
+                            data-nombre="Zapatillas Luffy"
+                            data-precio="60">
+                            🛒 Agregar
+                        </button>
+                    </div>
+                </article>
+            </div>
+            <!-- MENSAJE DEL CARRITO -->
+            <p id="mensaje-carrito"></p>
+        </section>
+        <!-- =================================================
+             NOSOTROS
+        ================================================== -->
+        <section id="nosotros">
+            <div class="nosotros">
+                <h2>
+                    Sobre
+                    <span>R.AnimeStudio</span>
+                </h2>
+                <p>
+                    R.AnimeStudio es una tienda virtual
+                    dedicada a la creación de camisetas
+                    y zapatillas personalizadas.
+                </p>
+                <p>
+                    Nuestra propuesta combina la moda
+                    urbana con la cultura del anime.
+                </p>
+                <p>
+                    Queremos que cada cliente pueda
+                    expresar sus gustos y personalidad
+                    mediante productos únicos.
+                </p>
+                <div class="tarjetas-info">
+                    <article class="tarjeta">
+                        <div class="icono">
+                            🎨
+                        </div>
+                        <h3>
+                            Personalización
+                        </h3>
+                        <p>
+                            Elige personajes, colores,
+                            nombres y diferentes diseños.
+                        </p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="icono">
+                            ⭐
+                        </div>
+                        <h3>
+                            Calidad
+                        </h3>
+                        <p>
+                            Combinamos creatividad,
+                            estilo y personalización.
+                        </p>
+                    </article>
+                    <article class="tarjeta">
+                        <div class="icono">
+                            🔥
+                        </div>
+                        <h3>
+                            Estilo Anime
+                        </h3>
+                        <p>
+                            Diseños inspirados en tus
+                            personajes favoritos.
+                        </p>
+                    </article>
+                </div>
+                <div class="lista">
+                    <ul>
+                        <li>
+                            Camisetas personalizadas
+                        </li>
+                        <li>
+                            Zapatillas personalizadas
+                        </li>
+                        <li>
+                            Diseños inspirados en anime
+                        </li>
+                        <li>
+                            Diseños con nombres e iniciales
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- =================================================
+             CONTACTO
+        ================================================== -->
+        <section id="contactanos">
+            <div class="contacto">
+                <h2>
+                    Crea tu propio diseño
+                </h2>
+                <p>
+                    ¿Quieres una camiseta o zapatilla personalizada?
+                </p>
+                <form id="form-contacto">
+                    <div class="campo">
+                        <label for="nombre">
+                            Nombre
+                        </label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Escribe tu nombre">
+                    </div>
+                    <div class="campo">
+                        <label for="correo">
+                            Correo electrónico
+                        </label>
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="campo">
+                        <label for="mensaje-contacto">
+                            Mensaje
+                        </label>
+                        <textarea
+                            id="mensaje-contacto"
+                            name="mensaje"
+                            rows="5"
+                            placeholder="Cuéntanos qué diseño deseas..."></textarea>
+                    </div>
+                    <button
+                        type="submit"
+                        class="boton">
+                        💬 ENVIAR MENSAJE
+                    </button>
+                    <p id="form-mensaje"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- =====================================================
+         CARRITO FLOTANTE
+    ====================================================== -->
+    <button
+        id="carrito"
+        type="button">
+        🛒
+        <span id="cantidad-flotante">
+            0
+        </span>
+    </button>
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer>
+        <h3>
+            <span>R.</span>AnimeStudio
+        </h3>
+        <p>
+            Anime • Streetwear • Personalización
+        </p>
+        <p>
+            📷 Instagram
+              |  
+            🎵 TikTok
+              |  
+            📘 Facebook
+        </p>
+        <p>
+            © 2026 R.AnimeStudio
+        </p>
+    </footer>
+    <!-- =====================================================
+         COMPONENTE INTERACTIVO DE COLECCIÓN (PROYECTO FINAL)
+    ====================================================== -->
+    <script>
+        // Componente interactivo de filtrado y cálculo estimado para la colección de R.AnimeStudio.
+        // Actualiza dinámicamente los productos mostrados y el subtotal según categoría y unidades.
+        (() => {
+            const contenedorFiltro = document.querySelector('#explorador-coleccion-vue');
+            if (!contenedorFiltro) return;
+
+            const catalogo = [
+                { nombre: 'Camiseta Goku', categoria: 'camiseta', precio: 40 },
+                { nombre: 'Camiseta Naruto', categoria: 'camiseta', precio: 40 },
+                { nombre: 'Zapatillas Goku y Vegeta', categoria: 'zapatilla', precio: 60 },
+                { nombre: 'Zapatillas Luffy', categoria: 'zapatilla', precio: 60 }
+            ];
+
+            const botones = contenedorFiltro.querySelectorAll('button[data-filtro]');
+            const textoFiltro = contenedorFiltro.querySelector('#texto-filtro-coleccion');
+            const inputUnidades = contenedorFiltro.querySelector('#vue-unidades-inicio');
+            const spanSubtotal = contenedorFiltro.querySelector('#subtotal-filtro-coleccion');
+
+            let categoriaActiva = 'todos';
+
+            function actualizarVista() {
+                const unidadesRaw = Number(inputUnidades ? inputUnidades.value : 1);
+                const unidades = Number.isFinite(unidadesRaw) && unidadesRaw >= 1 ? Math.floor(unidadesRaw) : 1;
+
+                const filtrados =
+                    categoriaActiva === 'todos'
+                        ? catalogo
+                        : catalogo.filter((item) => item.categoria === categoriaActiva);
+
+                const promedio =
+                    filtrados.reduce((acc, item) => acc + item.precio, 0) / (filtrados.length || 1);
+                const subtotal = promedio * unidades;
+
+                if (textoFiltro) {
+                    const nombres = filtrados.map((item) => item.nombre).join(', ');
+                    textoFiltro.innerHTML = `Mostrando <strong>${categoriaActiva}</strong>: ${nombres}.`;
+                }
+
+                if (spanSubtotal) {
+                    spanSubtotal.innerHTML = `Subtotal estimado de selección (${unidades} u.): <strong>$${subtotal.toFixed(2)}</strong>`;
+                }
+            }
+
+            botones.forEach((boton) => {
+                boton.addEventListener('click', () => {
+                    categoriaActiva = boton.dataset.filtro || 'todos';
+                    actualizarVista();
+                });
+            });
+
+            if (inputUnidades) {
+                inputUnidades.addEventListener('input', actualizarVista);
+                inputUnidades.addEventListener('change', actualizarVista);
+            }
+
+            actualizarVista();
+        })();
+    </script>
+    <!-- =====================================================
+         JAVASCRIPT EXTERNO
+    ====================================================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
